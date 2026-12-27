@@ -1,5 +1,7 @@
 name: apk
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-22.04
@@ -19,3 +21,8 @@ jobs:
         with:
           name: netbaity-apk
           path: s/netbaity/build/app/outputs/flutter-apk/app-release.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag: v0.3.0
+          name: NetBaity 0.3.0
+          files: s/netbaity/build/app/outputs/flutter-apk/app-release.apk
