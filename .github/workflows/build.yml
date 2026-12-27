@@ -10,7 +10,6 @@ jobs:
         with: {distribution: temurin, java-version: "17"}
       - uses: subosito/flutter-action@v2
         with: {channel: stable}
-      - uses: android-actions/setup-android@v3
       - run: yes | sdkmanager --licenses || true
       - run: flutter pub get
         working-directory: s/netbaity
