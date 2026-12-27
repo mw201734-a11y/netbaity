@@ -1,1 +1,22 @@
-
+name: apk
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q netbaity.zip -d s
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: "17"}
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable}
+      - uses: android-actions/setup-android@v3
+      - run: yes | sdkmanager --licenses || true
+      - run: flutter pub get
+        working-directory: s/netbaity
+      - run: flutter build apk --release
+        working-directory: s/netbaity
+      - uses: actions/upload-artifact@v4
+        with:
+          name: netbaity-apk
+          path: s/netbaity/build/app/outputs/flutter-apk/app-release.apk
